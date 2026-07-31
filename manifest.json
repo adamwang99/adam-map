@@ -1,0 +1,39 @@
+{
+   "action": {
+      "default_icon": "public/icon.png",
+      "default_title": "Adam Map"
+   },
+   "background": {
+      "service_worker": "background.bundle.js",
+      "type": "module"
+   },
+   "default_locale": "vi",
+   "description": "__MSG_extension_description__",
+   "content_scripts": [ {
+      "js": [ "maps-assistant.js" ],
+      "matches": [ "https://www.google.com/maps/*", "https://maps.google.com/*" ],
+      "run_at": "document_idle"
+   } ],
+   "host_permissions": [ "https://www.google.com/maps/*", "https://maps.google.com/*" ],
+   "icons": {
+      "128": "public/logo-128.png",
+      "16": "public/logo-16.png",
+      "256": "public/logo-256.png",
+      "32": "public/logo-32.png",
+      "48": "public/logo-48.png"
+   },
+   "manifest_version": 3,
+   "name": "__MSG_extension_name__",
+   "optional_permissions": [ "downloads", "clipboardWrite" ],
+   "optional_host_permissions": [ "https://*/*", "http://*/*" ],
+   "permissions": [ "activeTab", "scripting", "storage", "sidePanel" ],
+   "side_panel": {
+      "default_path": "sidepanel.html"
+   },
+  "version": "1.0.68",
+   "version_name": "Local Full",
+   "web_accessible_resources": [ {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "public/*", "table.html", "*.bundle.js" ]
+   } ]
+}

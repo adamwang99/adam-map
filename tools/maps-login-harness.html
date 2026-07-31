@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Adam Map login assistant harness</title>
+    <style>
+      body {
+        min-height: 100vh;
+        margin: 0;
+        color: #172033;
+        background:
+          linear-gradient(rgba(255,255,255,.8), rgba(255,255,255,.8)),
+          repeating-linear-gradient(30deg, #dbeafe 0 20px, #dcfce7 20px 40px);
+        font-family: system-ui, sans-serif;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        padding: 18px 22px;
+        background: white;
+        box-shadow: 0 3px 14px rgba(0,0,0,.12);
+      }
+      nav a {
+        padding: 8px 14px;
+        border-radius: 8px;
+        color: white;
+        background: #2563eb;
+        text-decoration: none;
+      }
+    </style>
+    <script>
+      window.chrome = window.chrome || {};
+      const values = { adamMapLanguage: "vi" };
+      const area = {
+        get: async (defaults) => ({ ...defaults, ...values }),
+        set: async (next) => Object.assign(values, next),
+      };
+      chrome.storage = {
+        local: area,
+        session: area,
+        onChanged: { addListener() {} },
+      };
+    </script>
+  </head>
+  <body>
+    <nav>
+      <strong>Maps</strong>
+      <a href="https://accounts.google.com/ServiceLogin">Đăng nhập</a>
+    </nav>
+    <script src="../maps-assistant.js"></script>
+  </body>
+</html>

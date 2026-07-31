@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Adam Map mode harness</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 28px;
+        color: #e2e8f0;
+        background: #020617;
+        font-family: system-ui, sans-serif;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        max-width: 720px;
+      }
+      main > button {
+        min-height: 120px;
+        padding: 18px;
+        border: 1px solid #334155;
+        border-radius: 16px;
+        color: inherit;
+        background: #0f172a;
+        cursor: pointer;
+        text-align: left;
+      }
+      h3, p { margin: 4px 0; }
+    </style>
+    <script>
+      window.chrome = window.chrome || {};
+      const localValues = {};
+      const sessionValues = {};
+      const area = (values) => ({
+        get: async (defaults) => ({ ...defaults, ...values }),
+        set: async (next) => Object.assign(values, next),
+      });
+      chrome.runtime = {
+        getURL: (path) => new URL(`../${path}`, location.href).href,
+      };
+      chrome.storage = {
+        local: area(localValues),
+        session: area(sessionValues),
+        onChanged: { addListener() {} },
+      };
+      chrome.tabs = {
+        query: async () => [],
+        create: async (options) => {
+          document.documentElement.dataset.openedUrl = options.url;
+          return { id: 1, ...options };
+        },
+        update: async () => {},
+      };
+    </script>
+  </head>
+  <body>
+    <main id="root">
+      <button id="listExtractionButton">
+        <h3>LIST EXTRACTOR</h3>
+        <p>Extract data from lists, tables, and paginated content</p>
+      </button>
+      <button id="pagesExtractionButton">
+        <h3>PAGE EXTRACTOR</h3>
+        <p>Bulk-extract data from a collection of similar pages</p>
+      </button>
+      <div class="tool-card" style="cursor: pointer; border: 1px solid #334155; border-radius: 16px; padding: 18px;">
+        <h3>IMAGE DOWNLOADER</h3>
+        <p>Bulk download images from any page</p>
+      </div>
+      <div class="tool-card" style="cursor: pointer; border: 1px solid #334155; border-radius: 16px; padding: 18px;">
+        <h3>EMAIL EXTRACTOR</h3>
+        <p>Find email addresses</p>
+      </div>
+      <div class="tool-card" style="cursor: pointer; border: 1px solid #334155; border-radius: 16px; padding: 18px;">
+        <h3>Automatic Extract</h3>
+        <p>Products, prices, and reviews</p>
+      </div>
+      <button>
+        <h3>Extract: Google Maps</h3>
+        <p>Place name, rating, address, phone, website, hours & more</p>
+      </button>
+      <div class="tool-card" style="cursor: pointer; border: 1px solid #334155; border-radius: 16px; padding: 18px;">
+        <h3>Extract: Phone Numbers</h3>
+        <p>Find phone numbers across the page</p>
+      </div>
+      <button class="border-[#FFE100]/30" title="Quick List Extraction">
+        <span aria-hidden="true">✨</span>
+      </button>
+      <section style="grid-column: 1 / -1; border: 1px solid #334155; border-radius: 16px;">
+        <div class="p-3 sm:p-4" style="padding: 16px;">
+          <div>
+            <h3>Select URLs</h3>
+          </div>
+          <div>
+            <p>Choose how to provide URLs for bulk extraction</p>
+            <button>
+              <strong>Upload CSV</strong>
+              <span>Bulk import from file</span>
+            </button>
+            <button>
+              <strong>Data Source</strong>
+              <span>From local database</span>
+            </button>
+            <button>
+              <strong>Sitemap Explorer</strong>
+              <span>Discover URLs from this Site</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="../local-only.js"></script>
+    <script src="../i18n.js"></script>
+    <script src="../map-mode.js"></script>
+    <script>
+      const mapHarnessEntry = document.getElementById("pagesExtractionButton");
+      const mapHarnessSource = document.querySelector("main > section");
+      mapHarnessEntry?.addEventListener("click", () => {
+        if (!mapHarnessSource) return;
+        document.getElementById("root").innerHTML = mapHarnessSource.outerHTML;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Adam Maps collector harness</title>
+    <style>
+      body { margin: 0; padding: 20px; color: #e2e8f0; background: #020617; font-family: system-ui, sans-serif; }
+      #feed { width: 420px; height: 220px; overflow: auto; padding: 8px; border: 1px solid #334155; }
+      article { margin: 8px 0; padding: 10px; border: 1px solid #475569; border-radius: 8px; }
+      article a { color: #67e8f9; }
+      pre { max-width: 760px; white-space: pre-wrap; }
+    </style>
+    <script>
+      const values = {
+        adamMapPendingSearch: {
+          runId: "harness-run",
+          keyword: "tiệm vàng",
+          region: "Hà Nội",
+          market: "Việt Nam",
+          createdAt: Date.now(),
+        },
+      };
+      const listeners = [];
+      const area = {
+        get: async (defaults) => ({ ...defaults, ...values }),
+        set: async (next) => {
+          const changes = {};
+          for (const [key, value] of Object.entries(next)) {
+            changes[key] = { oldValue: values[key], newValue: value };
+            values[key] = value;
+          }
+          listeners.forEach((listener) => listener(changes, "local"));
+          const output = document.getElementById("output");
+          if (output) output.textContent = JSON.stringify(values, null, 2);
+        },
+      };
+      window.chrome = {
+        storage: {
+          local: area,
+          session: area,
+          onChanged: { addListener: (listener) => listeners.push(listener) },
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <h1>Google Maps results</h1>
+    <div id="feed" role="feed">
+      <article role="article">
+        <a href="https://www.google.com/maps/place/Tiem+vang+Ha+Noi">Tiệm vàng Hà Nội</a>
+        <div>Trang sức</div><div>12 Hàng Bạc, Hoàn Kiếm, Hà Nội</div>
+        <div>4,8 (126 đánh giá)</div><div>Đang mở • đóng cửa lúc 20:00</div>
+        <div>024 1234 5678</div>
+      </article>
+      <article role="article">
+        <a href="https://www.google.com/maps/place/Tiem+vang+Minh+Chau">Tiệm vàng Minh Châu</a>
+        <div>Cửa hàng trang sức</div><div>222 Cầu Giấy, Hà Nội</div>
+        <div>4.5 stars 48 reviews</div><div>+84 912 345 678</div>
+      </article>
+      <article role="article">
+        <a href="https://www.google.com/maps/place/Tiem+vang+Kim+Tin">Tiệm vàng Kim Tín</a>
+        <div>18 Nguyễn Trãi, Thanh Xuân, Hà Nội</div>
+        <div>4,2 (31 đánh giá)</div>
+      </article>
+      <div>Bạn đã đến cuối danh sách.</div>
+    </div>
+    <pre id="output"></pre>
+    <script src="../maps-assistant.js"></script>
+  </body>
+</html>
